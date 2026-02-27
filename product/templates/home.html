@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Title</title>
+    <!-- Links to CSS and JavaScript files can also be added here -->
+ {% load tailwind_tags %}
+    {% tailwind_css %}
+
+</head>
+<body class="bg-gray-100 flex flex-col items-center py-12">
+    <!-- Your visible content goes here -->
+    <h1>Hello, World!</h1>
+    <div class="bg-blue-500 text-white p-4 rounded">
+        This is a Tailwind CSS styled div.
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="mb-4">
+            <label> Product</label>
+            <input type="text" name="product_name" class="border border-gray-300 rounded px-2 py-1">
+            </div>
+
+             <div class="mb-4">
+            <label> Quantity</label>
+            <input type="number" name="quantity" class="border border-gray-300 rounded px-2 py-1">
+            </div>
+
+             <div class="mb-4">
+            <label> price</label>
+            <input type="number" name="price" class="border border-gray-300 rounded px-2 py-1">
+            </div>
+
+            <label> Product Type </label>
+            <select name="product_type" class="border border-gray-300 rounded px-2 py-1">
+                <option value="Electronics">Electronics</option>
+                <option value="Clothing">Clothing</option>
+                <option value="Food">Food</option>
+            </select>
+
+
+            
+            <button type="submit" class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded">
+                Click Me
+            </button>
+    </div>
+    {% if submitted %}
+        <p class="text-green-500 font-bold">Product submitted successfully!</p>
+
+        <ul class="list-disc list-inside">
+            <li>Product: {{ product }}</li>
+            <li>Quantity: {{ quantity }}</li>
+            <li>Price: {{ price }}</li>
+            <li>Product Type: {{ product_type }}</li>
+    {% endif %}
+</a>
+</body>
+</html>
